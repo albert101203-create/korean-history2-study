@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#433018">
+<meta name="author" content="유찬 학습 자료">
+<title>한국사2 2학기 기말 학습</title>
+<style>
+:root{
+  --ink:#16202c;--muted:#667284;--line:#e3e7ee;--bg:#eef1f6;--card:#fff;
+  --pri:#433018;--pri2:#7a5227;--tint:#f6ecdc;--acc:#d99a24;--mark:#ffe5a0;
+  --ok:#17935a;--okt:#e6f6ee;--no:#d63c35;--not:#fdeceb;
+  --c-v:#3b6fd8;--c-g:#7b4fd6;--c-t:#14918a;--c-q:#433018;--c-h:#d9502b;--c-w:#2a8f4e;--c-x:#c03d6e;
+  --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  --serif:"Charter","Georgia","Noto Serif","Times New Roman","Apple SD Gothic Neo","Noto Sans KR",serif;
+  --r:18px;--ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+#app{max-width:560px;margin:0 auto;min-height:100vh;background:#f7f8fb;position:relative;overflow:clip;box-shadow:0 0 0 1px rgba(20,30,50,.04)}
+.scr{min-height:100vh;padding-bottom:110px}
+.in-r{animation:inR .38s var(--ease)}
+.in-l{animation:inL .38s var(--ease)}
+.in-f{animation:inF .45s var(--ease)}
+@keyframes inR{from{transform:translateX(36px);opacity:0}to{transform:none;opacity:1}}
+@keyframes inL{from{transform:translateX(-36px);opacity:0}to{transform:none;opacity:1}}
+@keyframes inF{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.stag>*{animation:rise .5s var(--ease) backwards}
+.stag>*:nth-child(2){animation-delay:.04s}.stag>*:nth-child(3){animation-delay:.08s}.stag>*:nth-child(4){animation-delay:.12s}
+.stag>*:nth-child(5){animation-delay:.16s}.stag>*:nth-child(6){animation-delay:.2s}.stag>*:nth-child(7){animation-delay:.24s}.stag>*:nth-child(n+8){animation-delay:.28s}
+@keyframes rise{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:6px;height:56px;padding:0 10px;background:rgba(247,248,251,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top h1{flex:1;font-size:17px;font-weight:800;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.bk{width:40px;height:40px;border-radius:12px;font-size:28px;line-height:1;display:flex;align-items:center;justify-content:center;color:var(--pri)}
+.bk:active{background:var(--tint)}
+.tr{font-size:13px;font-weight:700;color:var(--muted);padding-right:6px;white-space:nowrap}
+.pbar{height:5px;background:#e3e8ef;margin:0 16px 4px;border-radius:9px;overflow:hidden}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri2),#56a0e0);border-radius:9px;transition:width .5s var(--ease)}
+.wrap{padding:6px 16px 0}
+
+/* home */
+.hero{background:linear-gradient(150deg,#1d3557 0%,#2b4f7e 60%,#3d6ca3 100%);color:#fff;padding:28px 22px 26px;border-radius:0 0 30px 30px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%)}
+.brand{font-size:12.5px;font-weight:700;letter-spacing:.14em;opacity:.8}
+.hero h2{font-size:27px;line-height:1.25;margin:8px 0 4px;font-weight:900;letter-spacing:-.02em}
+.hero h2 span{color:#ffd277}
+.hero .sub{font-size:13px;opacity:.85}
+.hrow{display:flex;align-items:center;gap:16px;margin-top:18px}
+.ring{position:relative;width:86px;height:86px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .rv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:20px;line-height:1.1}
+.ring .rv small{font-size:10.5px;font-weight:600;opacity:.8}
+.ring circle{transition:stroke-dashoffset 1.2s var(--ease)}
+.hstat{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1}
+.hstat div{background:rgba(255,255,255,.1);border-radius:12px;padding:7px 10px}
+.hstat b{display:block;font-size:17px}
+.hstat span{font-size:11.5px;opacity:.8}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px 16px 0}
+.tile{position:relative;text-align:left;border-radius:22px;padding:16px 15px 14px;color:#fff;min-height:132px;display:flex;flex-direction:column;overflow:hidden;transition:transform .15s var(--ease);box-shadow:0 6px 18px -8px rgba(20,30,60,.45)}
+.tile:active{transform:scale(.96)}
+.tile .ico{font-size:28px;line-height:1}
+.tile b{font-size:17px;margin-top:auto;letter-spacing:-.01em}
+.tile span{font-size:12px;opacity:.9}
+.tile .tp{height:4px;background:rgba(255,255,255,.28);border-radius:4px;margin-top:8px;overflow:hidden}
+.tile .tp i{display:block;height:100%;background:#fff;border-radius:4px;transition:width 1s var(--ease)}
+.tile::after{content:"";position:absolute;right:-26px;bottom:-26px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.12)}
+.t-v{background:linear-gradient(140deg,#3b6fd8,#5b8ff0)}.t-g{background:linear-gradient(140deg,#7146d0,#9a6ff0)}
+.t-t{background:linear-gradient(140deg,#0f8a83,#2fb3a8)}.t-q{background:linear-gradient(140deg,#1d3557,#3a628f)}
+.t-h{background:linear-gradient(140deg,#d0432a,#f0793a)}.t-w{background:linear-gradient(140deg,#21834a,#41b06a)}
+.t-x{grid-column:1/-1;min-height:84px;background:linear-gradient(140deg,#b8325f,#e0628a);flex-direction:row;align-items:center;gap:14px}
+.t-x b{margin:0}
+.t-x .badge{margin-left:auto;background:#fff;color:#b8325f;font-weight:900;border-radius:999px;padding:3px 12px;font-size:15px}
+.foot{text-align:center;padding:26px 16px 10px}
+.reset{font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:8px}
+.reset.arm{color:var(--no);font-weight:700}
+
+/* list rows */
+.sect{font-size:13px;font-weight:800;color:var(--pri2);margin:20px 4px 8px;display:flex;align-items:center;gap:6px}
+.sect::before{content:"";width:4px;height:14px;border-radius:3px;background:var(--acc)}
+.row{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin:8px 0;transition:transform .12s var(--ease),box-shadow .2s}
+.row:active{transform:scale(.98)}
+.row .rt{flex:1;min-width:0}
+.row .rt b{display:block;font-size:15px;line-height:1.35}
+.row .rt span{font-size:12.5px;color:var(--muted)}
+.row .chev{color:#a9b3c1;font-size:20px}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;color:var(--pri2);background:var(--tint);border-radius:7px;padding:2px 7px;white-space:nowrap}
+.mini{height:4px;border-radius:4px;background:#e6eaf0;margin-top:7px;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--ok);border-radius:4px;transition:width .8s var(--ease)}
+.num{flex:none;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:900;font-family:var(--serif);font-size:16px;background:var(--tint);color:var(--pri)}
+.dot{width:9px;height:9px;border-radius:50%;background:#d3d9e2;flex:none}
+.dot.ok{background:var(--ok)}.dot.no{background:var(--no)}
+
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px 16px;border-radius:16px;font-weight:800;font-size:15.5px;background:var(--pri);color:#fff;transition:transform .12s var(--ease),opacity .2s;box-shadow:0 8px 18px -10px rgba(29,53,87,.8)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--pri);border:1.5px solid #cfd8e4;box-shadow:none}
+.btn.red{background:var(--no)}.btn.green{background:var(--ok)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.btns.one{grid-template-columns:1fr}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font-size:13px;font-weight:700;padding:7px 13px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted);transition:.2s}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}
+.summary div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.summary b{display:block;font-size:20px;color:var(--pri)}
+.summary span{font-size:11.5px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin:10px 0}
+.gq{aspect-ratio:1;border-radius:14px;background:#fff;border:1.5px solid var(--line);font-weight:800;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;transition:transform .12s}
+.gq:active{transform:scale(.92)}
+.gq small{font-size:9.5px;font-weight:700;color:var(--muted);margin-top:2px}
+.gq.ok{border-color:#9fd9bc;background:var(--okt);color:var(--ok)}
+.gq.no{border-color:#f2b4b0;background:var(--not);color:var(--no)}
+
+/* card & question */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:10px 0}
+.qm{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+.qno{font-family:var(--serif);font-weight:900;font-size:24px;color:var(--pri);line-height:1}
+.hardmode .qno{color:var(--c-h)}
+.qty{font-size:12.5px;font-weight:700;color:var(--muted)}
+.qs{font-weight:800;font-size:15.5px;margin:2px 0 12px;line-height:1.5}
+.given{font-family:var(--serif);font-size:15.5px;line-height:1.7;border:1.6px solid var(--ink);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.qtext{font-family:var(--serif);font-size:15.5px;line-height:1.85;background:#f8f9fc;border:1px solid var(--line);border-radius:12px;padding:12px 14px;word-break:normal}
+.qtext.kr{font-family:var(--sans);font-size:15px}
+.qtext p{margin:0 0 9px}.qtext p:last-child{margin:0}
+.bogi{display:inline-block;margin-top:8px;font-family:var(--serif);font-size:14.5px;border:1px dashed #9aa5b4;border-radius:8px;padding:5px 9px;background:#fff}
+.ul-l{font-family:var(--sans);font-size:.78em;font-weight:900;color:var(--pri2);margin-right:1px}
+.ul u,.u0{text-decoration-thickness:1.6px;text-underline-offset:3px}
+.box{border:1.5px solid var(--ink);border-radius:5px;padding:0 4px;white-space:nowrap}
+.box b{font-family:var(--sans);font-size:.85em}
+.blank{display:inline-block;min-width:84px;border-bottom:1.6px solid var(--ink);text-align:center;font-family:var(--sans);font-size:.85em;font-weight:800;line-height:1.2}
+.ins{font-family:var(--sans);font-weight:900;color:var(--pri2);font-size:.92em}
+.slot{display:inline-block;min-width:64px;text-align:center;border-bottom:2px solid var(--pri2);color:var(--pri2);font-weight:800;padding:0 4px;transition:.25s}
+.slot.ok{color:var(--ok);border-color:var(--ok);animation:pop .4s}
+.slot.no{color:var(--no);border-color:var(--no);animation:shake .4s}
+.cond{margin-top:10px;font-size:14px;background:#f4f6fa;border-radius:12px;padding:9px 12px}
+.cond ul{margin:4px 0 0;padding-left:18px}
+
+.opts{margin:14px 0 0;display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;background:#fff;border:1.6px solid var(--line);border-radius:15px;padding:12px 14px;font-size:15px;line-height:1.5;transition:transform .12s var(--ease),border-color .2s,background .2s,opacity .3s;box-shadow:0 2px 0 #e7ebf1}
+.opt:active{transform:scale(.98)}
+.opt .on{flex:none;font-weight:800;color:var(--pri);font-size:16px;line-height:1.45}
+.opts.orow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.opts.orow .opt{justify-content:center;padding:13px 0;font-size:17px;font-weight:800}
+.opts.orow.two{grid-template-columns:1fr 1fr}
+.opts.orow.two .opt{font-size:15px;font-family:var(--serif);font-weight:700;padding:13px 6px}
+.opt.ok{border-color:var(--ok);background:var(--okt);animation:pop .45s var(--ease)}
+.opt.ok .on{color:var(--ok)}
+.opt.no{border-color:var(--no);background:var(--not);animation:shake .45s}
+.opt.no .on{color:var(--no)}
+.opt.dim{opacity:.45}
+.opt.lock{pointer-events:none}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.045)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.exp{margin-top:14px;border-radius:16px;padding:13px 14px;font-size:14.5px;animation:rise .45s var(--ease) both;border:1px solid}
+.exp.ok{background:var(--okt);border-color:#bfe6d1}.exp.no{background:var(--not);border-color:#f4c7c3}
+.exp .eh{font-weight:900;font-size:15px;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.exp.ok .eh{color:var(--ok)}.exp.no .eh{color:var(--no)}
+.exp .ew{font-family:var(--serif);font-size:15px;line-height:1.7;margin:4px 0 8px;color:var(--ink)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#f7f8fb 30%);max-width:560px;margin:0 auto;transform:translateY(120%);transition:transform .35s var(--ease)}
+.dock.show{transform:none}
+.dock .btns{margin:0}
+
+/* write */
+textarea.ans{width:100%;min-height:96px;margin-top:12px;border:1.6px solid var(--line);border-radius:14px;padding:12px 13px;font-family:var(--serif);font-size:16px;line-height:1.6;resize:vertical;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+textarea.ans:focus{outline:none;border-color:var(--pri2);box-shadow:0 0 0 4px rgba(47,93,140,.12)}
+textarea.ans.ok{border-color:var(--ok)}textarea.ans.no{border-color:var(--no)}
+
+/* vocab */
+.flash{perspective:1200px;height:380px;margin:16px 0 8px;touch-action:pan-y}
+.fin{position:relative;width:100%;height:100%;transition:transform .55s var(--ease);transform-style:preserve-3d;cursor:pointer}
+.flash.flip .fin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;box-shadow:0 18px 40px -20px rgba(29,53,87,.55)}
+.front{background:linear-gradient(150deg,#fff,#f1f5fb);border:1px solid var(--line)}
+.front .w{font-family:var(--serif);font-size:32px;font-weight:700;line-height:1.25}
+.front .hint{position:absolute;bottom:16px;font-size:12px;color:var(--muted)}
+.fback{transform:rotateY(180deg);background:linear-gradient(150deg,#3b6fd8,#2a4f9e);color:#fff;justify-content:flex-start;overflow-y:auto;text-align:left;padding:22px 18px}
+.fback .m{font-size:22px;font-weight:800;line-height:1.35;text-align:center;margin:4px 0 8px}
+.bx{width:100%;background:rgba(255,255,255,.13);border-radius:12px;padding:8px 11px;margin-top:8px;font-family:var(--serif);font-size:14px;line-height:1.5}
+.bx i{display:block;font-style:normal;font-family:var(--sans);font-size:11px;opacity:.75;font-weight:800;margin-bottom:2px}
+.bx small{display:block;font-family:var(--sans);font-size:12.5px;opacity:.88;margin-top:3px}
+.fly-l{animation:flyL .4s var(--ease) forwards}.fly-r{animation:flyR .4s var(--ease) forwards}
+@keyframes flyL{to{transform:translateX(-130%) rotate(-14deg);opacity:0}}
+@keyframes flyR{to{transform:translateX(130%) rotate(14deg);opacity:0}}
+.card-in{animation:cardIn .35s var(--ease)}
+@keyframes cardIn{from{transform:scale(.92) translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.vw{font-family:var(--serif);font-size:30px;font-weight:700;text-align:center;margin:26px 0 6px}
+.say{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--tint);color:var(--pri2);font-size:16px}
+.center{text-align:center}
+
+/* grammar */
+.gpt{margin:4px 0 8px;padding-left:18px}.gpt li{margin:4px 0}
+.ex{background:#f6f8fb;border-radius:12px;padding:9px 11px;margin:7px 0;font-family:var(--serif);font-size:15px;line-height:1.6}
+.ex .src{font-family:var(--sans);font-size:11px;font-weight:800;color:var(--muted);margin-left:4px;white-space:nowrap}
+.hl{background:linear-gradient(transparent 58%,var(--mark) 58%);padding:0 1px;font-weight:inherit}
+.nohl .hl{background:none}
+.ck{border:1px solid #f0dfb5;background:#fffaf0;border-radius:16px;padding:12px 13px;margin:10px 0}
+.ck .cq{font-family:var(--serif);font-size:15.5px;line-height:1.7}
+.ck .note{margin-top:8px;font-size:13.5px;color:#7a5a12;animation:rise .4s both}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+
+/* passage */
+.tools{display:flex;gap:8px;margin:2px 0 6px;flex-wrap:wrap}
+.tg{font-size:13px;font-weight:800;padding:7px 12px;border-radius:999px;border:1.5px solid #cfd8e4;background:#fff;color:var(--muted);transition:.2s}
+.tg.on{background:var(--c-t);border-color:var(--c-t);color:#fff}
+.ph{margin:16px 0 4px;padding:8px 12px;border-radius:12px;background:var(--tint)}
+.ph b{display:block;font-family:var(--serif);color:var(--pri)}
+.ph span{font-size:12.5px;color:var(--muted)}
+.sent{display:flex;gap:10px;padding:10px 4px;border-bottom:1px solid #eef1f5;cursor:pointer;border-radius:12px;transition:background .2s}
+.sent:active{background:#eef3f9}
+.sn{flex:none;min-width:26px;height:26px;border-radius:13px;background:#eef1f6;color:var(--muted);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px;margin-top:3px;transition:.25s}
+.sent.open .sn{background:var(--c-t);color:#fff}
+.sb{flex:1;min-width:0}
+.en{font-family:var(--serif);font-size:16.5px;line-height:1.75;margin:0;word-break:normal}
+.ko{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease)}
+.ko>div{overflow:hidden;color:#46546a;font-size:14px;line-height:1.55}
+.sent.open .ko{grid-template-rows:1fr}
+.sent.open .ko>div{padding-top:4px}
+.sp{flex:none;width:30px;height:30px;border-radius:50%;color:#9aa6b6;font-size:14px;display:flex;align-items:center;justify-content:center}
+.sp:active{background:var(--tint);color:var(--pri2)}
+.notes{font-size:12.5px;color:var(--muted);margin-top:10px}
+
+/* result */
+.res{text-align:center;padding:26px 8px 6px}
+.res .big{position:relative;width:170px;height:170px;margin:0 auto}
+.res .big svg{transform:rotate(-90deg)}
+.res .big circle{transition:stroke-dashoffset 1.4s var(--ease)}
+.res .pc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.res .pc b{font-size:40px;font-weight:900;line-height:1;color:var(--pri)}
+.res .pc>span{font-size:13px;color:var(--muted);margin-top:4px}
+.res h3{font-size:21px;margin:16px 0 4px}
+.res p{color:var(--muted);margin:0}
+
+/* toast, sheet, confetti */
+#toast{position:fixed;left:50%;top:64px;transform:translate(-50%,-24px);z-index:90;background:var(--ink);color:#fff;font-weight:800;font-size:15px;padding:10px 18px;border-radius:999px;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);transition:transform .35s var(--ease),opacity .25s;pointer-events:none;white-space:nowrap;opacity:0}
+#toast.show{transform:translate(-50%,0);opacity:1}
+#toast.ok{background:var(--ok)}#toast.no{background:var(--no)}
+.ov{position:fixed;inset:0;z-index:80;background:rgba(15,22,35,.42);animation:fade .25s both}
+.ov.out{animation:fadeo .25s both}
+@keyframes fade{from{opacity:0}}@keyframes fadeo{to{opacity:0}}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;z-index:81;background:#fff;border-radius:26px 26px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));animation:up .35s var(--ease) both}
+.sheet.out{animation:down .25s ease both}
+@keyframes up{from{transform:translateY(100%)}}@keyframes down{to{transform:translateY(100%)}}
+.sheet .grab{width:42px;height:5px;border-radius:5px;background:#d7dde6;margin:0 auto 12px}
+.sheet h4{margin:0 0 2px;font-size:17px}
+.sheet p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.sheet .btn{margin-top:9px}
+.cf{position:fixed;top:-14px;z-index:95;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:fall var(--d) cubic-bezier(.3,.6,.4,1) forwards}
+@keyframes fall{to{transform:translate(var(--dx),108vh) rotate(var(--rot));opacity:.9}}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.empty .e{font-size:44px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+@media(min-width:600px){body{padding:18px 0}#app{border-radius:28px;min-height:calc(100vh - 36px)}.scr{min-height:calc(100vh - 36px)}}
+
+.vlist{padding:6px 12px}
+.vr{display:flex;gap:9px;align-items:center;padding:7px 2px;border-bottom:1px dashed var(--line);font-size:14px}
+.vr:last-child{border-bottom:0}
+.vr b{font-family:var(--serif);min-width:42%;font-size:15px}
+.vr span:last-child{color:#3e4a5c}
+.vq{font-family:var(--serif);font-size:17px;line-height:1.7;margin-top:14px}
+.vq i{display:block;font-style:normal;font-family:var(--sans);font-size:12px;color:var(--muted);font-weight:800;margin-bottom:4px}
+.vq small{display:block;font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:6px}
+.qcount{color:var(--muted);font-size:13px;font-weight:700;margin-top:10px}
+.intro b{display:block;font-family:var(--serif);font-size:19px;color:var(--pri)}
+.intro span{font-size:13px;color:var(--muted)}
+.hint2{font-size:12px;color:var(--muted);margin:2px 0 4px}
+.stitle{font-weight:900;font-size:15px;color:var(--c-t);margin:2px 4px 6px}
+.pbreak{height:12px}
+.quote{border-left:3px solid var(--acc);background:#fffaf0;border-radius:12px;padding:6px 8px 8px;margin-top:12px}
+.qh{font-size:12px;font-weight:800;color:#8a5d00;margin:2px 4px}
+.qsrc{font-size:11.5px;color:var(--muted);text-align:right;margin:4px 4px 0;font-style:italic}
+.kt{margin:0}
+.nts{margin-top:7px;display:flex;flex-direction:column;gap:6px}
+.nt{font-size:12.8px;background:#f4f1fc;border-radius:10px;padding:7px 10px;color:#3a3550;line-height:1.55}
+.nt b{display:inline-block;margin-right:6px;color:#6b46c1;font-size:11.5px;background:#e8e1fb;padding:0 7px;border-radius:6px;font-weight:800}
+.qp{margin:0 0 9px}.qp:last-child{margin:0}
+.qtext.sub{margin-top:8px;background:#fff}
+.qtext u{text-decoration-thickness:1.6px;text-underline-offset:3px}
+.qbox{border:1.5px solid var(--ink);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:14.5px;background:#fff;line-height:1.65}
+.qbox .bh{font-family:var(--sans);font-weight:800;font-size:12.5px;margin-top:4px;color:var(--pri)}
+.qbox .bl{margin:2px 0}
+.qform{font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:8px;line-height:2;word-break:break-all}
+.lab{font-family:var(--sans);color:var(--pri2);font-weight:900;font-size:.9em;margin-right:1px}
+.br{border:1.3px solid #8a96a8;border-radius:5px;padding:0 4px;font-size:.95em}
+.mk{font-family:var(--sans);font-weight:900;color:var(--pri2);font-size:.88em}
+.mtag{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--c-h);border-radius:6px;padding:1px 7px;vertical-align:2px}
+.ohead{display:grid;grid-template-columns:28px repeat(var(--n),1fr);font-size:12px;font-weight:800;color:var(--muted);padding:0 16px;margin-top:14px}
+.opt.ocol{display:grid;grid-template-columns:24px repeat(var(--n),1fr);align-items:center;gap:4px}
+.opt.ocol span:not(.on){font-family:var(--serif)}
+.opt.sel{border-color:var(--pri2);background:var(--tint);box-shadow:0 0 0 3px rgba(47,93,140,.15)}
+.opts.orow .opt{flex-direction:column;align-items:center;gap:0;padding:9px 0;font-size:15px;font-weight:800}
+.on.sm{font-size:12px;line-height:1.2}
+.sets{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 4px}
+.setc{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:9px 2px 11px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;transition:.2s}
+.setc b{font-size:15px}.setc span{font-size:11px;color:var(--muted)}
+.setc i{position:absolute;left:0;bottom:0;height:3px;background:var(--ok);transition:width .8s var(--ease)}
+.setc.on{border-color:var(--pri);background:var(--pri);color:#fff}.setc.on span{color:#dfe7f2}
+.gq.wq small{color:#2a8f4e}
+.el{margin-top:6px}
+.qcard .qs{font-size:15.5px}
+
+</style>
+
+<style>
+.hero{background:linear-gradient(150deg,#3b2918 0%,#6a4724 58%,#9b6d32 100%)}
+.era{display:inline-flex;align-items:center;gap:5px;background:#f6ecdc;color:#7a5227;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:850}
+.timeline{position:relative;margin:10px 0 24px;padding-left:25px}.timeline:before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:#d8c5aa}
+.event{position:relative;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin:9px 0;box-shadow:0 3px 10px -8px #432}
+.event:before{content:"";position:absolute;left:-23px;top:20px;width:11px;height:11px;border-radius:50%;background:#d6c1a2;border:3px solid #f7f8fb}.event.seen:before{background:var(--ok)}
+.event .date{font-size:12px;font-weight:900;color:#9a641a}.event .et{display:flex;align-items:center;gap:8px}.event .et b{font-size:15.5px}.event .detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s}.event .detail>div{overflow:hidden;color:#4e5663;font-size:13.5px;line-height:1.6}.event.open .detail{grid-template-rows:1fr}.event.open .detail>div{padding-top:7px}.event .arr{margin-left:auto;color:#aaa;transition:.25s}.event.open .arr{transform:rotate(90deg)}
+.flowbox{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:10px 2px 12px;scroll-snap-type:x proximity}.flowstep{flex:0 0 auto;max-width:150px;background:#fff;border:1px solid #dbc9ae;color:#5f421f;border-radius:12px;padding:8px 10px;font-size:12.5px;font-weight:800;text-align:center;scroll-snap-align:start}.flowarrow{color:#b88948;font-weight:900;flex:none}
+.chhero{color:#fff;border-radius:20px;padding:18px;margin:8px 0 12px;position:relative;overflow:hidden}.chhero:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;right:-30px;top:-35px;background:rgba(255,255,255,.12)}.chhero .ci{font-size:30px}.chhero h3{font-size:20px;margin:4px 0}.chhero p{font-size:13.5px;margin:0;opacity:.93}.keylist{margin:8px 0 0;padding-left:20px}.keylist li{margin:7px 0;font-size:14px}.keylist li::marker{color:#c68425}
+.search{width:100%;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:11px 13px;font:inherit;color:inherit}.search:focus{outline:none;border-color:var(--pri2);box-shadow:0 0 0 4px rgba(122,82,39,.1)}
+.progress-note{font-size:12.5px;color:var(--muted);margin:8px 2px}.mini-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}.mini-card b{display:block}.mini-card span{font-size:13px;color:var(--muted)}
+.blankq{font-size:17px;font-weight:750;line-height:1.75}.blankq mark{background:#fff0bd;color:#5d421c;border-radius:6px;padding:1px 6px}.answer{width:100%;border:1.6px solid var(--line);border-radius:14px;padding:12px;font:inherit;margin-top:13px}.answer:focus{outline:none;border-color:var(--pri2);box-shadow:0 0 0 4px rgba(122,82,39,.1)}.answer.ok{border-color:var(--ok);background:var(--okt)}.answer.no{border-color:var(--no);background:var(--not)}
+.kicker{font-size:12px;font-weight:850;color:#a06a1d;letter-spacing:.05em}.scoreline{display:flex;gap:8px;margin:10px 0}.scoreline>div{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;text-align:center;padding:9px}.scoreline b{display:block;font-size:19px}.scoreline span{font-size:11px;color:var(--muted)}
+.tile.t-v{background:linear-gradient(140deg,#3564bd,#5a86dc)}.tile.t-g{background:linear-gradient(140deg,#80512c,#b27b3c)}.tile.t-t{background:linear-gradient(140deg,#127c76,#2fa79d)}.tile.t-q{background:linear-gradient(140deg,#49311d,#79532d)}.tile.t-h{background:linear-gradient(140deg,#b33b2b,#dd6a3c)}.tile.t-w{background:linear-gradient(140deg,#247343,#46a464)}
+.pillrow{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.pill{font-size:12.5px;font-weight:800;border:1px solid #d8c9b4;background:#fff;color:#6d5a42;border-radius:999px;padding:7px 11px}.pill.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.sep{height:1px;background:var(--line);margin:13px 0}.muted{color:var(--muted)}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" aria-live="polite"></div>
+
+<script type="application/json" id="data">{"chapters":[{"id":1,"title":"광복과 분단 정부 수립","period":"1945~1949","icon":"🇰🇷","color":"#3b6fd8","summary":"광복 뒤 냉전이 한반도에 들어오면서 미·소가 38도선을 기준으로 분할 점령하였다. 통일 정부 수립 노력은 실패하고 남북에 별도 정부가 세워졌다.","flow":["8·15 광복","38도선 분할 점령","모스크바 3국 외상 회의","미소 공동 위원회 결렬","유엔 이관","5·10 총선거","남북 정부 수립"],"points":["건준: 여운형 중심, 치안대 조직과 질서 유지","좌우 합작: 여운형·김규식, 좌우 합작 7원칙","남북 협상: 김구·김규식 등이 단독 정부 수립 반대","제주 4·3·여수 순천 10·19를 거치며 반공 체제 강화","농지 개혁: 유상 매수·유상 분배, 경자유전"]},{"id":2,"title":"6·25 전쟁과 분단 고착","period":"1950~1953","icon":"🕊️","color":"#d9502b","summary":"북한의 기습 남침으로 전쟁이 시작되었다. 인천 상륙 작전 뒤 북진했으나 중국군 개입으로 후퇴했고, 정전 협정으로 분단이 고착되었다.","flow":["북한 남침","유엔군 참전","낙동강 방어선","인천 상륙 작전","서울 수복·북진","중국군 개입","1·4 후퇴","정전 협정"],"points":["1950.6.25 북한의 기습 남침","1950.9 인천 상륙 작전으로 전세 역전","중국군 개입 뒤 38도선 부근에서 교착","대한민국 정부는 정전 협정에 서명하지 않음","한미 상호 방위 조약으로 한미 동맹 강화"]},{"id":3,"title":"이승만 독재와 4·19 혁명","period":"1952~1961","icon":"📣","color":"#7b4fd6","summary":"이승만 정부는 두 차례 개헌과 반공 탄압으로 장기 집권하였다. 3·15 부정 선거에 맞선 4·19 혁명으로 이승만이 하야했지만 장면 내각은 5·16으로 무너졌다.","flow":["발췌 개헌","사사오입 개헌","반공 독재 강화","3·15 부정 선거","4·19 혁명","장면 내각","5·16 군사 정변"],"points":["발췌 개헌 = 대통령 국민 직선제","사사오입 개헌 = 초대 대통령 중임 제한 철폐","3·15 부정 선거와 김주열 시신 발견이 4·19의 도화선","4·19 결과 이승만 하야","장면 내각: 내각 책임제·양원제 국회"]},{"id":4,"title":"박정희 정부와 유신 체제","period":"1961~1979","icon":"⚖️","color":"#c47b12","summary":"5·16으로 집권한 박정희 정부는 경제 개발을 추진하는 한편 3선 개헌과 10월 유신으로 장기 독재를 강화하였다. 부·마 항쟁과 10·26으로 유신 체제가 끝났다.","flow":["5·16 군사 정변","한일 협정·베트남 파병","3선 개헌","10월 유신","반유신 운동","부·마 민주 항쟁","10·26 사태"],"points":["6·3 시위: 굴욕적 한일 회담 반대","한일 협정: 개발 자금 확보, 식민 지배 배상 문제는 불완전","3선 개헌: 대통령 세 번째 연임 허용","유신: 간선제·6년 임기·중임 제한 없음·긴급 조치권","10·26 사태로 유신 체제 붕괴"]},{"id":5,"title":"신군부와 민주화","period":"1979~1987","icon":"✊","color":"#c03d6e","summary":"신군부는 12·12로 군사권을 장악하고 5·18을 무력 진압하였다. 1987년 시민들은 6월 민주 항쟁으로 대통령 직선제 개헌을 이끌어 냈다.","flow":["10·26","12·12 군사 반란","서울의 봄","계엄 전국 확대","5·18 민주화 운동","전두환 정부","6월 민주 항쟁","6·29 선언"],"points":["12·12: 전두환·노태우 등 신군부가 군사권 장악","5·18: 계엄군 진압·발포, 시민군 조직","전두환 정부: 7년 단임 간선제·언론 통폐합·삼청 교육대","박종철 고문치사·4·13 호헌·이한열 피격이 6월 항쟁으로 연결","6·29 선언: 대통령 직선제 개헌 수용"]},{"id":6,"title":"산업화와 사회·문화 변화","period":"1960~1980년대","icon":"🏙️","color":"#21834a","summary":"산업화는 경제 성장과 대중문화 발달을 가져왔지만 재벌 중심 경제, 노동 문제, 도시 빈민, 도농 격차와 문화 통제도 낳았다.","flow":["고도 성장","재벌 성장·정경 유착","이촌 향도·도시화","노동 운동","대중문화 성장","검열·보도 통제"],"points":["노동: 저임금·장시간 노동과 노동 운동 확산","도시화: 이촌 향도, 주택 부족·도시 빈민 문제","1960년대 라디오·영화, 1970년대 TV·청년 문화","1980년대 컬러 TV·프로 스포츠","보도 지침·검열·금지곡 등으로 표현의 자유 제한"]}],"events":[{"id":1,"date":"1945","title":"국제 연합 창설·냉전 시작","chapter":1,"detail":"미국 중심 자본주의 진영과 소련 중심 공산주의 진영의 대립이 본격화되었다."},{"id":2,"date":"1945. 8. 15.","title":"광복","chapter":1,"detail":"독립운동의 성과이면서 연합국 승리의 결과였다. 미·소의 영향 아래 정부 수립 과정이 진행되었다."},{"id":3,"date":"1945. 8.","title":"조선 건국 준비 위원회","chapter":1,"detail":"여운형을 중심으로 좌우 세력이 참여하였다. 치안대를 조직하고 질서를 유지했으며 조선 인민 공화국을 선포하였다."},{"id":4,"date":"1945. 9.","title":"미·소의 한반도 분할 점령","chapter":1,"detail":"38도선을 기준으로 남쪽에는 미군정, 북쪽에는 소련군정이 들어서 분단의 출발점이 되었다."},{"id":5,"date":"1945. 12.","title":"모스크바 3국 외상 회의","chapter":1,"detail":"임시 민주 정부 수립, 미소 공동 위원회 설치, 최대 5년 신탁 통치를 결정하여 좌우 대립이 격화되었다."},{"id":6,"date":"1946","title":"제1차 미소 공동 위원회","chapter":1,"detail":"협의 대상 문제를 둘러싼 대립으로 결렬되어 무기 휴회에 들어갔다."},{"id":7,"date":"1946. 6.","title":"정읍 발언","chapter":1,"detail":"이승만이 통일 정부 수립이 어렵다면 남한만의 임시 정부라도 세우자고 주장하였다."},{"id":8,"date":"1946~1947","title":"좌우 합작 운동","chapter":1,"detail":"여운형·김규식이 좌우 합작 7원칙을 발표했으나 미군정의 지원 철회와 여운형 암살 등으로 좌절되었다."},{"id":9,"date":"1947","title":"한반도 문제의 유엔 이관","chapter":1,"detail":"미소 공동 위원회가 결렬되자 유엔 총회가 남북 총선거를 결정했지만 소련은 위원단의 입북을 거부하였다."},{"id":10,"date":"1948. 2.","title":"유엔 소총회 결정","chapter":1,"detail":"유엔 한국 임시 위원단이 접근할 수 있는 지역에서만 선거를 실시하기로 하였다."},{"id":11,"date":"1948","title":"남북 협상","chapter":1,"detail":"김구·김규식 등이 평양에서 김일성 등과 회담했으나 단독 정부 수립을 막지는 못하였다."},{"id":12,"date":"1948. 4. 3.","title":"제주 4·3 사건","chapter":1,"detail":"남한 단독 선거 반대와 통일 정부 수립 요구 속에서 무장봉기가 일어났고 진압 과정에서 많은 민간인이 희생되었다."},{"id":13,"date":"1948. 5. 10.","title":"5·10 총선거","chapter":1,"detail":"우리 역사 최초의 보통·평등·직접·비밀 선거로 제헌 국회가 구성되었다."},{"id":14,"date":"1948. 7. 17.","title":"제헌 헌법 공포","chapter":1,"detail":"민주 공화국, 삼권 분립, 대통령 중심제와 국회 간선제를 규정하였다."},{"id":15,"date":"1948. 8. 15.","title":"대한민국 정부 수립","chapter":1,"detail":"대통령 이승만, 부통령 이시영의 대한민국 정부가 수립되었다."},{"id":16,"date":"1948. 9. 9.","title":"북한 정권 수립","chapter":1,"detail":"김일성 중심의 조선 민주주의 인민 공화국이 수립되어 분단 정부가 고착되었다."},{"id":17,"date":"1948. 10. 19.","title":"여수·순천 10·19 사건","chapter":1,"detail":"일부 군인이 제주 출동 명령을 거부하며 봉기하였다. 정부의 진압 뒤 반공 체제가 강화되었다."},{"id":18,"date":"1948~1951","title":"친일파 청산 시도","chapter":1,"detail":"반민족 행위 처벌법과 반민 특위가 마련되었지만 이승만 정부와 친일 경찰의 방해로 좌절되었다."},{"id":19,"date":"1949","title":"농지 개혁법","chapter":1,"detail":"유상 매수·유상 분배와 경자유전 원칙으로 지주제가 약화되고 자영농이 증가하였다."},{"id":20,"date":"1950. 6. 25.","title":"6·25 전쟁 발발","chapter":2,"detail":"북한의 기습 남침으로 서울이 점령되고 국군과 유엔군은 낙동강 방어선까지 밀렸다."},{"id":21,"date":"1950. 9.","title":"인천 상륙 작전","chapter":2,"detail":"국군과 유엔군이 전세를 역전하여 서울을 수복하고 북진하였다."},{"id":22,"date":"1950 말~1951. 1.","title":"중국군 개입·1·4 후퇴","chapter":2,"detail":"중국군의 개입으로 국군과 유엔군이 후퇴했으며 전선은 38도선 부근에서 교착되었다."},{"id":23,"date":"1951~1953","title":"정전 회담","chapter":2,"detail":"이승만 정부는 정전에 반대하고 반공 포로를 석방하여 회담이 위기에 빠지기도 하였다."},{"id":24,"date":"1953. 7. 27.","title":"정전 협정","chapter":2,"detail":"휴전선과 비무장 지대가 설치되었다. 대한민국 정부는 협정에 서명하지 않았다."},{"id":25,"date":"1953. 10.","title":"한미 상호 방위 조약","chapter":2,"detail":"미군 주둔과 미국의 군사·경제 지원을 바탕으로 한미 동맹이 강화되었다."},{"id":26,"date":"1952","title":"발췌 개헌","chapter":3,"detail":"대통령 선출을 국회 간선제에서 국민 직선제로 바꾸어 이승만이 재선되었다."},{"id":27,"date":"1954","title":"사사오입 개헌","chapter":3,"detail":"초대 대통령에 한해 중임 제한을 없애 이승만 장기 집권의 길을 열었다."},{"id":28,"date":"1956~1959","title":"반공 독재 강화","chapter":3,"detail":"진보당 사건으로 조봉암을 처형하고 국가보안법을 강화했으며 경향신문을 폐간하였다."},{"id":29,"date":"1960. 3. 15.","title":"3·15 부정 선거","chapter":3,"detail":"자유당 정권이 이기붕을 부통령으로 당선시키기 위해 대규모 부정 선거를 자행하였다."},{"id":30,"date":"1960. 4. 19.","title":"4·19 혁명","chapter":3,"detail":"김주열 시신 발견 뒤 학생·시민 시위와 교수단 시국 선언이 이어져 이승만이 하야하였다."},{"id":31,"date":"1960","title":"장면 내각","chapter":3,"detail":"내각 책임제와 양원제 국회를 운영했으나 5·16 군사 정변으로 붕괴하였다."},{"id":32,"date":"1961. 5. 16.","title":"5·16 군사 정변","chapter":4,"detail":"박정희 등 군인이 정권을 장악하여 국가 재건 최고 회의를 설치하고 군정을 실시하였다."},{"id":33,"date":"1964","title":"6·3 시위","chapter":4,"detail":"학생과 시민이 굴욕적 한일 회담에 반대하자 정부는 계엄령으로 진압하였다."},{"id":34,"date":"1965","title":"한일 협정","chapter":4,"detail":"일본과 국교를 정상화하고 개발 자금을 확보했지만 식민 지배 배상 문제를 불완전하게 처리하였다."},{"id":35,"date":"1964~1973","title":"베트남 파병","chapter":4,"detail":"미국의 요청과 경제 개발 자금 확보를 위해 파병하여 경제적 이익을 얻었으나 한국군과 베트남 민간인의 피해도 발생하였다."},{"id":36,"date":"1969","title":"3선 개헌","chapter":4,"detail":"대통령의 세 번째 연임을 허용하여 박정희 장기 집권의 기반을 마련하였다."},{"id":37,"date":"1972","title":"10월 유신","chapter":4,"detail":"통일 주체 국민 회의의 대통령 간선제, 6년 임기, 중임 제한 철폐, 긴급 조치권으로 장기 독재 체제를 만들었다."},{"id":38,"date":"1970년대","title":"반유신 운동","chapter":4,"detail":"개헌 청원 100만 인 서명, 언론 자유 수호 운동, 3·1 민주 구국 선언 등을 정부가 긴급 조치로 탄압하였다."},{"id":39,"date":"1979","title":"YH 사건·부·마 민주 항쟁","chapter":4,"detail":"김영삼 의원 제명 뒤 부산과 마산에서 유신 철폐 시위가 확산되었다."},{"id":40,"date":"1979. 10. 26.","title":"10·26 사태","chapter":4,"detail":"박정희가 피살되어 유신 체제가 붕괴하였다."},{"id":41,"date":"1979. 12. 12.","title":"12·12 군사 반란","chapter":5,"detail":"전두환·노태우 등 신군부가 군사권을 장악하였다."},{"id":42,"date":"1980 봄","title":"서울의 봄","chapter":5,"detail":"시민과 학생이 계엄 철폐, 신군부 퇴진, 유신 헌법 폐지를 요구하였다."},{"id":43,"date":"1980. 5. 18.~27.","title":"5·18 민주화 운동","chapter":5,"detail":"계엄군의 폭력 진압과 발포에 맞서 시민군이 조직되었고, 계엄군이 전남도청을 진압하였다."},{"id":44,"date":"1980","title":"전두환 정부 수립","chapter":5,"detail":"국가 보위 비상 대책 위원회, 언론 통폐합, 삼청 교육대, 7년 단임 간선제 등으로 사회를 통제하였다."},{"id":45,"date":"1987. 1.","title":"박종철 고문치사 사건","chapter":5,"detail":"경찰의 고문과 은폐 조작이 드러나 민주화 여론이 크게 확산되었다."},{"id":46,"date":"1987. 4. 13.","title":"4·13 호헌 조치","chapter":5,"detail":"전두환 정부가 기존 대통령 간선제 헌법을 유지하겠다고 발표하였다."},{"id":47,"date":"1987. 6.","title":"6월 민주 항쟁","chapter":5,"detail":"이한열 최루탄 피격 등을 계기로 대통령 직선제를 요구하는 전국적 시위가 전개되었다."},{"id":48,"date":"1987. 6. 29.","title":"6·29 민주화 선언","chapter":5,"detail":"대통령 직선제 개헌을 수용하여 민주화의 결정적 전환점을 마련하였다."},{"id":49,"date":"산업화 시기","title":"경제·사회 변화","chapter":6,"detail":"재벌 성장과 정경 유착, 열악한 노동 환경과 노동 운동, 이촌 향도와 도시화, 도농 격차와 도시 빈민 문제가 나타났다."},{"id":50,"date":"1960~1980년대","title":"대중문화 발달과 통제","chapter":6,"detail":"라디오·영화에서 텔레비전·청년 문화, 컬러 TV·프로 스포츠로 발전했지만 검열·보도 지침·금지곡 등 통제도 계속되었다."}],"cards":[{"id":1,"term":"38도선","def":"미국과 소련이 한반도를 분할 점령한 기준선","cue":"분단의 출발","chapter":1},{"id":2,"term":"조선 건국 준비 위원회","def":"여운형 중심으로 조직되어 치안대 설치와 질서 유지 활동","cue":"건준","chapter":1},{"id":3,"term":"모스크바 3국 외상 회의","def":"임시 민주 정부·미소 공동 위원회·최대 5년 신탁 통치 결정","cue":"1945년 12월","chapter":1},{"id":4,"term":"좌우 합작 운동","def":"여운형·김규식이 좌우 합작 7원칙을 바탕으로 통일 정부 수립 추진","cue":"여운형 + 김규식","chapter":1},{"id":5,"term":"남북 협상","def":"김구·김규식 등이 평양에서 단독 정부 수립을 막기 위해 추진","cue":"1948년","chapter":1},{"id":6,"term":"5·10 총선거","def":"우리 역사 최초의 보통·평등·직접·비밀 선거, 제헌 국회 구성","cue":"1948.5.10","chapter":1},{"id":7,"term":"반민 특위","def":"친일파 청산을 위한 반민족 행위 특별 조사 위원회, 정부 방해로 좌절","cue":"친일파 청산","chapter":1},{"id":8,"term":"농지 개혁","def":"유상 매수·유상 분배, 경자유전 원칙","cue":"1949년","chapter":1},{"id":9,"term":"인천 상륙 작전","def":"국군·유엔군이 전세를 역전해 서울 수복과 북진으로 이어진 작전","cue":"1950년 9월","chapter":2},{"id":10,"term":"1·4 후퇴","def":"중국군 개입 뒤 국군과 유엔군이 서울을 내주며 후퇴","cue":"1951.1.4","chapter":2},{"id":11,"term":"정전 협정","def":"휴전선과 비무장 지대 설치, 대한민국 정부는 서명하지 않음","cue":"1953.7.27","chapter":2},{"id":12,"term":"한미 상호 방위 조약","def":"미군 주둔과 미국의 지원, 한미 동맹 강화","cue":"1953년 10월","chapter":2},{"id":13,"term":"발췌 개헌","def":"대통령 선출 방식을 국회 간선제에서 국민 직선제로 변경","cue":"직선제","chapter":3},{"id":14,"term":"사사오입 개헌","def":"초대 대통령에 한해 중임 제한 철폐","cue":"중임 제한","chapter":3},{"id":15,"term":"3·15 부정 선거","def":"이기붕 부통령 당선을 위한 자유당 정권의 부정 선거","cue":"4·19의 배경","chapter":3},{"id":16,"term":"4·19 혁명","def":"학생·시민의 저항으로 이승만 하야를 이끈 민주 혁명","cue":"1960년","chapter":3},{"id":17,"term":"장면 내각","def":"내각 책임제·양원제 국회를 운영한 제2공화국 정부","cue":"5·16으로 붕괴","chapter":3},{"id":18,"term":"5·16 군사 정변","def":"박정희 등 군인이 장면 내각을 무너뜨리고 정권 장악","cue":"1961년","chapter":4},{"id":19,"term":"한일 협정","def":"일본과 국교 정상화·개발 자금 확보, 식민 지배 배상 문제는 불완전","cue":"1965년","chapter":4},{"id":20,"term":"3선 개헌","def":"대통령의 세 번째 연임을 허용","cue":"1969년","chapter":4},{"id":21,"term":"10월 유신","def":"간선제·6년 임기·중임 제한 없음·긴급 조치권의 장기 독재 체제","cue":"1972년","chapter":4},{"id":22,"term":"부·마 민주 항쟁","def":"부산·마산에서 전개된 유신 철폐 시위","cue":"1979년","chapter":4},{"id":23,"term":"10·26 사태","def":"박정희 피살로 유신 체제가 붕괴","cue":"1979.10.26","chapter":4},{"id":24,"term":"12·12 군사 반란","def":"전두환·노태우 등 신군부가 군사권을 장악","cue":"1979.12.12","chapter":5},{"id":25,"term":"5·18 민주화 운동","def":"계엄 확대에 맞선 광주 시민의 항쟁, 계엄군의 무력 진압","cue":"1980년","chapter":5},{"id":26,"term":"박종철 고문치사 사건","def":"경찰 고문과 은폐 조작이 드러나 민주화 여론 폭발","cue":"1987년 1월","chapter":5},{"id":27,"term":"4·13 호헌 조치","def":"전두환 정부가 기존 간선제 헌법 유지 선언","cue":"1987.4.13","chapter":5},{"id":28,"term":"6월 민주 항쟁","def":"대통령 직선제를 요구한 전국적 민주화 시위","cue":"1987년 6월","chapter":5},{"id":29,"term":"6·29 민주화 선언","def":"대통령 직선제 개헌 수용","cue":"민주화 전환점","chapter":5},{"id":30,"term":"정경 유착","def":"정부와 기업이 결탁하는 산업화의 문제점","cue":"재벌 성장","chapter":6},{"id":31,"term":"이촌 향도","def":"농촌 인구가 도시로 이동하는 현상","cue":"도시화","chapter":6},{"id":32,"term":"보도 지침","def":"독재 정권이 언론 보도 내용과 방향을 통제한 수단","cue":"문화 통제","chapter":6}],"quiz":[{"id":1,"chapter":1,"q":"광복 직후 미군과 소련군이 한반도를 분할 점령한 기준은?","opts":["휴전선","38도선","압록강","대동강"],"ans":1,"exp":"38도선을 기준으로 남쪽은 미군, 북쪽은 소련군이 점령하였다."},{"id":2,"chapter":1,"q":"조선 건국 준비 위원회를 이끈 인물은?","opts":["김구","이승만","여운형","박헌영"],"ans":2,"exp":"여운형은 좌우 세력과 함께 건준을 조직하고 치안대를 두었다."},{"id":3,"chapter":1,"q":"모스크바 3국 외상 회의의 결정 내용이 아닌 것은?","opts":["임시 민주 정부 수립","미소 공동 위원회 설치","최대 5년 신탁 통치","남한 단독 정부 즉시 수립"],"ans":3,"exp":"남한 단독 정부 즉시 수립은 회의 결정이 아니었다."},{"id":4,"chapter":1,"q":"미소 공동 위원회가 결렬된 직접 쟁점은?","opts":["수도 위치","협의 대상 문제","국기 제정","농지 분배"],"ans":1,"exp":"임시 정부 수립을 위해 어떤 단체와 협의할지를 두고 대립하였다."},{"id":5,"chapter":1,"q":"좌우 합작 운동의 중심 인물로 옳은 것은?","opts":["여운형·김규식","김구·이승만","이승만·김일성","조봉암·장면"],"ans":0,"exp":"여운형과 김규식은 좌우 합작 7원칙을 발표하였다."},{"id":6,"chapter":1,"q":"1946년 정읍 발언에서 남한만의 임시 정부 수립을 주장한 인물은?","opts":["김규식","이승만","김구","여운형"],"ans":1,"exp":"이승만은 통일 정부가 어렵다면 남한만이라도 정부를 세우자고 주장하였다."},{"id":7,"chapter":1,"q":"유엔 총회의 남북 총선거가 그대로 실시되지 못한 까닭은?","opts":["미국의 반대","소련의 위원단 입북 거부","남한의 유엔 탈퇴","일본의 방해"],"ans":1,"exp":"소련이 유엔 한국 임시 위원단의 북한 입국을 거부하였다."},{"id":8,"chapter":1,"q":"남북 협상을 추진한 인물 조합은?","opts":["김구·김규식","박정희·장면","전두환·노태우","이승만·이시영"],"ans":0,"exp":"김구·김규식 등은 단독 정부 수립을 막기 위해 평양에서 회담하였다."},{"id":9,"chapter":1,"q":"제주 4·3 사건의 배경과 가장 가까운 것은?","opts":["한일 협정 반대","남한 단독 선거 반대","유신 헌법 반대","정전 협정 반대"],"ans":1,"exp":"남한 단독 선거 반대와 통일 정부 수립 요구 속에서 일어났다."},{"id":10,"chapter":1,"q":"5·10 총선거의 의의로 옳은 것은?","opts":["최초의 대통령 직선제","최초의 보통·평등·직접·비밀 선거","최초의 남북 공동 선거","최초의 지방 자치 선거"],"ans":1,"exp":"1948년 5·10 총선거는 제헌 국회를 구성한 우리 역사 최초의 보통·평등·직접·비밀 선거였다."},{"id":11,"chapter":1,"q":"제헌 헌법의 대통령 선출 방식은?","opts":["국민 직선제","국회 간선제","통일 주체 국민 회의 간선제","내각 추천제"],"ans":1,"exp":"제헌 헌법은 대통령을 국회에서 선출하도록 하였다."},{"id":12,"chapter":1,"q":"1948년 8월 15일 대한민국 정부의 초대 대통령은?","opts":["김구","이시영","이승만","김규식"],"ans":2,"exp":"초대 대통령은 이승만, 부통령은 이시영이었다."},{"id":13,"chapter":1,"q":"여수·순천 10·19 사건의 발단은?","opts":["제주 출동 명령 거부","신탁 통치 찬성","정전 협정 체결","한일 회담 반대"],"ans":0,"exp":"일부 군인이 제주 4·3 사건 진압을 위한 출동 명령을 거부하며 봉기하였다."},{"id":14,"chapter":1,"q":"반민 특위의 목표는?","opts":["농지 분배","친일파 청산","남북 협상","군대 창설"],"ans":1,"exp":"반민족 행위 특별 조사 위원회는 친일파 청산을 위해 활동했다."},{"id":15,"chapter":1,"q":"농지 개혁의 방식으로 옳은 것은?","opts":["무상 몰수·무상 분배","유상 매수·유상 분배","무상 매수·유상 분배","유상 매수·무상 분배"],"ans":1,"exp":"농지 개혁은 유상 매수·유상 분배와 경자유전 원칙에 따라 실시되었다."},{"id":16,"chapter":2,"q":"6·25 전쟁이 시작된 직접 계기는?","opts":["중국군의 개입","북한의 기습 남침","인천 상륙 작전","일본의 침략"],"ans":1,"exp":"1950년 6월 25일 북한의 기습 남침으로 전쟁이 시작되었다."},{"id":17,"chapter":2,"q":"국군과 유엔군이 전세를 역전한 작전은?","opts":["인천 상륙 작전","노르망디 상륙 작전","흥남 철수 작전","낙동강 철수 작전"],"ans":0,"exp":"1950년 9월 인천 상륙 작전으로 서울 수복과 북진이 가능해졌다."},{"id":18,"chapter":2,"q":"1·4 후퇴를 일으킨 주요 원인은?","opts":["일본군 참전","중국군 개입","유엔군 철수","소련의 남침"],"ans":1,"exp":"국군과 유엔군의 북진 뒤 중국군이 개입하여 다시 후퇴하였다."},{"id":19,"chapter":2,"q":"1953년 정전 협정에 관한 설명으로 옳은 것은?","opts":["대한민국 정부가 단독 서명했다","통일 정부가 수립되었다","휴전선과 비무장 지대가 설치되었다","미군이 즉시 철수했다"],"ans":2,"exp":"정전 협정으로 휴전선과 비무장 지대가 설치되었고 대한민국 정부는 서명하지 않았다."},{"id":20,"chapter":2,"q":"1953년 10월 체결되어 한미 동맹을 강화한 조약은?","opts":["한일 기본 조약","한미 상호 방위 조약","베르사유 조약","포츠머스 조약"],"ans":1,"exp":"한미 상호 방위 조약으로 미군 주둔과 미국의 군사·경제 지원이 이어졌다."},{"id":21,"chapter":3,"q":"발췌 개헌의 핵심 내용은?","opts":["대통령 직선제","대통령 3선 허용","중임 제한 철폐","내각 책임제"],"ans":0,"exp":"1952년 발췌 개헌은 대통령 선출 방식을 국민 직선제로 바꾸었다."},{"id":22,"chapter":3,"q":"사사오입 개헌의 핵심 내용은?","opts":["대통령 직선제","초대 대통령 중임 제한 철폐","대통령 3선 허용","양원제 폐지"],"ans":1,"exp":"1954년 사사오입 개헌은 초대 대통령에 한해 중임 제한을 없앴다."},{"id":23,"chapter":3,"q":"진보당 사건으로 처형된 인물은?","opts":["조봉암","장면","이시영","김규식"],"ans":0,"exp":"조봉암은 진보당 사건으로 처형되었고 이승만 정부의 반공 독재가 강화되었다."},{"id":24,"chapter":3,"q":"4·19 혁명의 직접 배경은?","opts":["5·10 총선거","3·15 부정 선거","10월 유신","4·13 호헌 조치"],"ans":1,"exp":"3·15 부정 선거와 김주열 시신 발견을 계기로 시위가 확산되었다."},{"id":25,"chapter":3,"q":"4·19 혁명의 결과는?","opts":["이승만 하야","박정희 하야","유신 헌법 제정","대통령 간선제 유지"],"ans":0,"exp":"학생과 시민의 시위로 이승만이 하야하였다."},{"id":26,"chapter":3,"q":"장면 내각의 정치 제도는?","opts":["대통령 중심제·단원제","내각 책임제·양원제","군정·간선제","유신 체제·단원제"],"ans":1,"exp":"장면 내각은 내각 책임제와 양원제 국회를 운영하였다."},{"id":27,"chapter":4,"q":"5·16 군사 정변을 주도한 인물은?","opts":["박정희","이승만","김대중","김영삼"],"ans":0,"exp":"박정희 등 군인이 5·16 군사 정변으로 장면 내각을 무너뜨렸다."},{"id":28,"chapter":4,"q":"1964년 6·3 시위의 주된 요구는?","opts":["한일 회담 반대","신탁 통치 찬성","대통령 직선제 반대","베트남 철군 반대"],"ans":0,"exp":"학생과 시민은 굴욕적인 한일 회담에 반대하였다."},{"id":29,"chapter":4,"q":"1965년 한일 협정의 결과로 옳은 것은?","opts":["남북 통일 달성","일본과 국교 정상화","유신 체제 붕괴","미군 철수"],"ans":1,"exp":"일본과 국교를 정상화하고 개발 자금을 확보했지만 식민 지배 배상 문제를 불완전하게 처리하였다."},{"id":30,"chapter":4,"q":"베트남 파병의 목적과 결과를 바르게 연결한 것은?","opts":["경제 개발 자금 확보—외화 획득","통일 정부 수립—남북 교류","농지 개혁—지주제 강화","언론 자유—검열 폐지"],"ans":0,"exp":"미국 요청과 경제 개발 자금 확보가 배경이었고 외화 획득 등 경제적 이익과 인명 피해가 함께 나타났다."},{"id":31,"chapter":4,"q":"3선 개헌의 내용은?","opts":["초대 대통령 중임 제한 철폐","대통령 세 번째 연임 허용","대통령 직선제 폐지","내각 책임제 실시"],"ans":1,"exp":"1969년 3선 개헌으로 박정희의 세 번째 대통령 재임이 가능해졌다."},{"id":32,"chapter":4,"q":"유신 헌법의 내용이 아닌 것은?","opts":["대통령 간선제","임기 6년","중임 제한 없음","대통령 4년 단임 직선제"],"ans":3,"exp":"유신 헌법은 간선제·6년 임기·중임 제한 없음·긴급 조치권을 규정하였다."},{"id":33,"chapter":4,"q":"유신 체제에 저항한 1979년 부산·마산의 민주화 운동은?","opts":["4·19 혁명","부·마 민주 항쟁","6월 민주 항쟁","5·18 민주화 운동"],"ans":1,"exp":"YH 사건과 김영삼 의원 제명 뒤 부·마 민주 항쟁이 일어났다."},{"id":34,"chapter":4,"q":"10·26 사태의 결과는?","opts":["이승만 정부 수립","유신 체제 붕괴","한일 협정 체결","정전 협정 체결"],"ans":1,"exp":"박정희 피살로 유신 체제가 붕괴하였다."},{"id":35,"chapter":5,"q":"12·12 군사 반란으로 군사권을 장악한 세력은?","opts":["좌우 합작 세력","전두환·노태우 등 신군부","장면 내각","반민 특위"],"ans":1,"exp":"전두환·노태우 등 신군부가 군사권을 장악하였다."},{"id":36,"chapter":5,"q":"서울의 봄에 시민과 학생이 요구한 내용이 아닌 것은?","opts":["계엄 철폐","신군부 퇴진","유신 헌법 폐지","유신 체제 강화"],"ans":3,"exp":"서울의 봄에는 계엄 철폐와 신군부 퇴진, 유신 헌법 폐지를 요구하였다."},{"id":37,"chapter":5,"q":"5·18 민주화 운동의 전개 지역은?","opts":["광주","제주","부산·마산","서울만"],"ans":0,"exp":"비상계엄 전국 확대에 저항한 광주 시민과 학생이 민주화 운동을 전개하였다."},{"id":38,"chapter":5,"q":"전두환 정부의 통치 모습으로 옳지 않은 것은?","opts":["언론 통폐합","삼청 교육대","7년 단임 간선제","대통령 직선제 전면 실시"],"ans":3,"exp":"전두환 정부는 7년 단임 간선제와 언론 통폐합·삼청 교육대 등으로 사회를 통제하였다."},{"id":39,"chapter":5,"q":"1987년 민주화 여론을 폭발시킨 고문 사건은?","opts":["김주열 사건","박종철 고문치사 사건","YH 무역 사건","진보당 사건"],"ans":1,"exp":"경찰의 박종철 고문과 은폐 조작이 드러나 민주화 요구가 커졌다."},{"id":40,"chapter":5,"q":"4·13 호헌 조치의 내용은?","opts":["대통령 직선제 수용","기존 간선제 헌법 유지","유신 헌법 폐지","남북 총선거 실시"],"ans":1,"exp":"전두환 정부는 기존 대통령 간선제 헌법을 유지하겠다고 발표하였다."},{"id":41,"chapter":5,"q":"6월 민주 항쟁 확산의 계기가 된 사건은?","opts":["이한열 최루탄 피격","인천 상륙 작전","정읍 발언","3선 개헌"],"ans":0,"exp":"박종철 사건과 4·13 호헌 조치에 이어 이한열 피격이 알려지며 전국적 시위가 확산되었다."},{"id":42,"chapter":5,"q":"6·29 민주화 선언의 핵심 내용은?","opts":["대통령 직선제 개헌 수용","대통령 종신제","신탁 통치 실시","내각 책임제 즉시 실시"],"ans":0,"exp":"6월 민주 항쟁의 결과 정부가 대통령 직선제 개헌을 받아들였다."},{"id":43,"chapter":6,"q":"산업화 과정에서 정부와 기업이 결탁한 현상은?","opts":["경자유전","정경 유착","좌우 합작","이촌 향도"],"ans":1,"exp":"재벌 성장과 함께 정부와 기업의 정경 유착 문제가 나타났다."},{"id":44,"chapter":6,"q":"산업화 시기 노동자의 현실로 가장 적절한 것은?","opts":["저임금·장시간 노동","완전 고용과 고임금","노동 운동 금지 해제","농촌 인구 급증"],"ans":0,"exp":"노동자들은 저임금·장시간 노동에 시달렸고 노동 조건 개선 운동이 확산되었다."},{"id":45,"chapter":6,"q":"농촌 인구가 도시로 이동하는 현상은?","opts":["이촌 향도","경자유전","정경 유착","산미 증식"],"ans":0,"exp":"산업화와 도시화 과정에서 이촌 향도가 진행되었다."},{"id":46,"chapter":6,"q":"시기별 대중문화의 연결로 옳은 것은?","opts":["1960년대 컬러 TV—1970년대 라디오","1970년대 TV·청년 문화—1980년대 컬러 TV·프로 스포츠","1960년대 프로 야구—1980년대 영화 시작","1970년대 인터넷—1980년대 라디오"],"ans":1,"exp":"1960년대 라디오·영화, 1970년대 TV·청년 문화, 1980년대 컬러 TV·프로 스포츠가 대표적이다."},{"id":47,"chapter":6,"q":"군사 독재 시기의 문화 통제에 해당하지 않는 것은?","opts":["보도 지침","금지곡 지정","검열","언론 자유의 완전 보장"],"ans":3,"exp":"독재 정권은 보도 지침·검열·금지곡으로 표현의 자유를 제한하였다."},{"id":48,"chapter":5,"q":"다음 사건을 이른 순서대로 바르게 나열한 것은?","opts":["10·26 → 12·12 → 5·18 → 6월 민주 항쟁","12·12 → 10·26 → 6월 항쟁 → 5·18","5·18 → 10·26 → 12·12 → 6월 항쟁","10·26 → 5·18 → 12·12 → 6월 항쟁"],"ans":0,"exp":"1979년 10·26, 1979년 12·12, 1980년 5·18, 1987년 6월 민주 항쟁 순이다."},{"id":49,"chapter":4,"q":"다음 개헌을 이른 순서대로 바르게 나열한 것은?","opts":["발췌 → 사사오입 → 3선 → 유신","사사오입 → 발췌 → 유신 → 3선","3선 → 발췌 → 사사오입 → 유신","발췌 → 3선 → 사사오입 → 유신"],"ans":0,"exp":"발췌(1952) → 사사오입(1954) → 3선(1969) → 유신(1972) 순이다."},{"id":50,"chapter":5,"q":"민주화 운동과 결과의 연결이 옳지 않은 것은?","opts":["4·19 혁명—이승만 하야","5·18 민주화 운동—즉시 대통령 직선제 실현","6월 민주 항쟁—6·29 선언","부·마 민주 항쟁—유신 체제 위기 심화"],"ans":1,"exp":"5·18은 군에 진압되었지만 이후 민주화 운동의 중요한 기반이 되었다. 직선제는 1987년 6월 항쟁의 결과이다."}],"blanks":[{"id":1,"chapter":1,"q":"미군과 소련군은 ( ___ )을 기준으로 한반도를 분할 점령했다.","answer":"38도선","hint":"ㅅㅂ도선이 아니라 숫자 38"},{"id":2,"chapter":1,"q":"여운형은 자주적인 국가 건설을 위해 ( ___ )를 조직했다.","answer":"조선 건국 준비 위원회","hint":"줄여서 건준"},{"id":3,"chapter":1,"q":"임시 정부·미소 공동 위원회·신탁 통치를 결정한 회의는 ( ___ )이다.","answer":"모스크바 3국 외상 회의","hint":"1945년 12월"},{"id":4,"chapter":1,"q":"여운형과 김규식이 추진한 통일 정부 수립 운동은 ( ___ )이다.","answer":"좌우 합작 운동","hint":"좌 + 우"},{"id":5,"chapter":1,"q":"1948년 우리 역사 최초의 보통·평등·직접·비밀 선거는 ( ___ )이다.","answer":"5·10 총선거","hint":"날짜가 이름"},{"id":6,"chapter":1,"q":"친일파 청산을 위해 활동한 위원회는 ( ___ )이다.","answer":"반민 특위","hint":"정식 명칭: 반민족 행위 특별 조사 위원회"},{"id":7,"chapter":1,"q":"농지 개혁은 ( ___ ) 방식으로 실시되었다.","answer":"유상 매수·유상 분배","hint":"둘 다 유상"},{"id":8,"chapter":2,"q":"전세를 역전하여 서울 수복으로 이어진 작전은 ( ___ )이다.","answer":"인천 상륙 작전","hint":"1950년 9월"},{"id":9,"chapter":2,"q":"중국군 개입 뒤 서울을 내주며 후퇴한 사건은 ( ___ )이다.","answer":"1·4 후퇴","hint":"1951년 1월"},{"id":10,"chapter":2,"q":"1953년 7월 27일 체결된 것은 ( ___ )이다.","answer":"정전 협정","hint":"대한민국 정부는 서명하지 않음"},{"id":11,"chapter":2,"q":"1953년 10월 한미 동맹을 강화한 조약은 ( ___ )이다.","answer":"한미 상호 방위 조약","hint":"미군 주둔"},{"id":12,"chapter":3,"q":"1952년 대통령 국민 직선제를 도입한 개헌은 ( ___ )이다.","answer":"발췌 개헌","hint":"직선제"},{"id":13,"chapter":3,"q":"1954년 초대 대통령의 중임 제한을 없앤 개헌은 ( ___ )이다.","answer":"사사오입 개헌","hint":"중임 제한 철폐"},{"id":14,"chapter":3,"q":"3·15 부정 선거에 저항하여 이승만 하야를 이끈 사건은 ( ___ )이다.","answer":"4·19 혁명","hint":"1960년"},{"id":15,"chapter":3,"q":"4·19 이후 내각 책임제 정부는 ( ___ )이다.","answer":"장면 내각","hint":"제2공화국"},{"id":16,"chapter":4,"q":"박정희 등 군인이 정권을 장악한 사건은 ( ___ )이다.","answer":"5·16 군사 정변","hint":"1961년"},{"id":17,"chapter":4,"q":"1964년 굴욕적 한일 회담에 반대한 시위는 ( ___ )이다.","answer":"6·3 시위","hint":"날짜가 이름"},{"id":18,"chapter":4,"q":"1969년 대통령의 세 번째 연임을 허용한 개헌은 ( ___ )이다.","answer":"3선 개헌","hint":"세 번째"},{"id":19,"chapter":4,"q":"1972년 장기 독재 체제를 만든 사건은 ( ___ )이다.","answer":"10월 유신","hint":"유신 헌법"},{"id":20,"chapter":4,"q":"부산·마산에서 일어난 유신 철폐 운동은 ( ___ )이다.","answer":"부·마 민주 항쟁","hint":"부산 + 마산"},{"id":21,"chapter":4,"q":"박정희 피살로 유신 체제가 무너진 사건은 ( ___ )이다.","answer":"10·26 사태","hint":"1979년"},{"id":22,"chapter":5,"q":"전두환·노태우 등 신군부가 군사권을 장악한 사건은 ( ___ )이다.","answer":"12·12 군사 반란","hint":"1979년 12월"},{"id":23,"chapter":5,"q":"1980년 광주 시민이 계엄 확대에 저항한 운동은 ( ___ )이다.","answer":"5·18 민주화 운동","hint":"광주"},{"id":24,"chapter":5,"q":"기존 간선제 헌법을 유지하겠다고 발표한 것은 ( ___ )이다.","answer":"4·13 호헌 조치","hint":"1987년"},{"id":25,"chapter":5,"q":"대통령 직선제를 요구한 1987년 전국적 시위는 ( ___ )이다.","answer":"6월 민주 항쟁","hint":"1987년 6월"},{"id":26,"chapter":5,"q":"대통령 직선제 개헌을 수용한 발표는 ( ___ )이다.","answer":"6·29 민주화 선언","hint":"6월 항쟁의 결과"},{"id":27,"chapter":6,"q":"정부와 기업이 결탁한 현상을 ( ___ )이라고 한다.","answer":"정경 유착","hint":"정치 + 경제"},{"id":28,"chapter":6,"q":"농촌 인구가 도시로 이동하는 현상은 ( ___ )이다.","answer":"이촌 향도","hint":"농촌을 떠나 도시로"},{"id":29,"chapter":6,"q":"독재 정권이 언론 보도 방향을 통제한 수단은 ( ___ )이다.","answer":"보도 지침","hint":"언론 통제"},{"id":30,"chapter":6,"q":"1980년대에는 컬러 TV와 ( ___ )가 등장했다.","answer":"프로 스포츠","hint":"프로 야구·축구"}]}</script>
+<script>
+(function(){'use strict';
+var D=JSON.parse(document.getElementById('data').textContent),app=document.getElementById('app');
+
+/* AUTO_QUIZ_EXPANSION_V2
+   기존 50문제에 연표·개념 데이터를 조합한 214문제를 더합니다.
+   데이터 순서 기반으로 항상 같은 ID가 생성되어 오답 기록도 유지됩니다. */
+(function expandQuizBank(){
+  var next=D.quiz.length+1;
+  function unique(values){var out=[],seen={};values.forEach(function(v){var k=String(v);if(!seen[k]){seen[k]=1;out.push(v);}});return out;}
+  function options(correct,pool,seed){
+    pool=unique(pool).filter(function(v){return v!==correct;});
+    if(pool.length<3)return null;
+    var picked=[],step=(seed%7)+3,pos=(seed*5+1)%pool.length;
+    while(picked.length<3){var v=pool[pos%pool.length];if(picked.indexOf(v)<0)picked.push(v);pos+=step;}
+    var answer=seed%4,out=picked.slice();out.splice(answer,0,correct);
+    return {opts:out,ans:answer};
+  }
+  function add(chapter,text,correct,pool,seed,exp){
+    var o=options(correct,pool,seed);if(!o)return;
+    D.quiz.push({id:next++,chapter:chapter,q:text,opts:o.opts,ans:o.ans,exp:exp});
+  }
+  D.events.forEach(function(e,i){
+    var same=D.events.filter(function(x){return x.chapter===e.chapter&&x.id!==e.id;});
+    var exp=e.date+' · '+e.title+' — '+e.detail;
+    add(e.chapter,'다음 설명에 해당하는 사건은? 「'+e.detail+'」',e.title,same.map(function(x){return x.title;}),i+11,exp);
+    add(e.chapter,e.date+'에 해당하는 사건은?',e.title,same.map(function(x){return x.title;}),i+67,exp);
+    add(e.chapter,'「'+e.title+'」의 시기는?',e.date,same.map(function(x){return x.date;}),i+131,exp);
+  });
+  D.cards.forEach(function(c,i){
+    var same=D.cards.filter(function(x){return x.chapter===c.chapter&&x.id!==c.id;});
+    if(same.length<3)same=D.cards.filter(function(x){return x.id!==c.id;});
+    var exp=c.term+' — '+c.def+' (암기 단서: '+c.cue+')';
+    add(c.chapter,'다음 설명에 해당하는 핵심 개념은? 「'+c.def+'」',c.term,same.map(function(x){return x.term;}),i+211,exp);
+    add(c.chapter,'「'+c.term+'」에 대한 설명으로 옳은 것은?',c.def,same.map(function(x){return x.def;}),i+277,exp);
+  });
+})();
+
+var KEY='history2FinalStudy_v1', S, SESSION=null, CARD=null, BLANK=null, resetArm=false;
+function fresh(){return {seen:{},known:{},answered:{},correct:{},wrong:{},blankOK:{},visits:0};}
+try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){S=fresh();}
+S.seen=S.seen||{};S.known=S.known||{};S.answered=S.answered||{};S.correct=S.correct||{};S.wrong=S.wrong||{};S.blankOK=S.blankOK||{};S.visits=(S.visits||0)+1;save();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function pct(a,b){return b?Math.round(a/b*100):0;} function count(o){return Object.keys(o||{}).length;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function go(h){location.hash=h;} function ch(id){return D.chapters.find(function(x){return x.id==id;});}
+function top(title,back,right){return '<div class="top"><button class="bk" data-go="'+(back||'#/')+'" aria-label="뒤로">‹</button><h1>'+esc(title)+'</h1><span class="tr">'+(right||'')+'</span></div>';}
+function mount(html,dock){app.innerHTML='<div class="scr in-f">'+html+'</div>'+(dock||'');bindGo();}
+function bindGo(){app.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){go(b.getAttribute('data-go'));};});}
+function toast(msg,type){var t=document.getElementById('toast');t.textContent=msg;t.id='toast';t.className='show '+(type||'');clearTimeout(t._x);t._x=setTimeout(function(){t.className='';},1800);}
+function ring(p,size){size=size||86;var r=size/2-7,c=2*Math.PI*r,o=c*(1-p/100);return '<div class="ring" style="width:'+size+'px;height:'+size+'px"><svg width="'+size+'" height="'+size+'"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="7"/><circle class="rg" cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="#ffd277" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+o+'"/></svg><div class="rv"><span>'+p+'%</span><small>전체 진도</small></div></div>';}
+function progress(){var total=D.events.length+D.cards.length+D.quiz.length+D.blanks.length;return pct(count(S.seen)+count(S.known)+count(S.answered)+count(S.blankOK),total);}
+function tile(cls,ico,title,sub,pr,href){return '<button class="tile '+cls+'" data-go="'+href+'"><span class="ico">'+ico+'</span><b>'+title+'</b><span>'+sub+'</span><div class="tp"><i style="width:'+pr+'%"></i></div></button>';}
+function route(){var p=(location.hash||'#/').replace(/^#\/?/,'').split('/'),r=p[0]||'home';document.onkeydown=null;window.scrollTo(0,0);({home:home,timeline:timeline,flow:flow,cards:cards,quizsetup:quizsetup,quiz:quiz,wrong:wrong,blanks:blanks,blank:blank,search:search,chapter:chapter}[r]||home)(p.slice(1));}
+window.addEventListener('hashchange',route);
+
+function home(){var ep=count(S.seen),kp=count(S.known),ap=count(S.answered),bp=count(S.blankOK),p=progress();var html='<div class="hero"><div class="brand">미래엔 한국사2 · 2학기 기말</div><h2>광복에서 민주화까지<br><span>흐름으로 완성하기</span></h2><div class="sub">시험 범위 68~111쪽 · 116~119쪽</div><div class="hrow">'+ring(p)+'<div class="hstat"><div><b>'+ep+'</b><span>연표 확인</span></div><div><b>'+kp+'</b><span>개념 암기</span></div><div><b>'+ap+'</b><span>문제 풀이</span></div><div><b>'+bp+'</b><span>빈칸 정복</span></div></div></div></div>'+
+'<div class="tiles">'+tile('t-v','🗓️','핵심 연표',ep+' / '+D.events.length+' 확인',pct(ep,D.events.length),'#/timeline')+tile('t-g','🧭','전체 흐름','6개 시대 흐름',Math.min(100,ep?Math.round(ep/D.events.length*100):0),'#/flow')+tile('t-t','🧠','개념 카드',kp+' / '+D.cards.length+' 암기',pct(kp,D.cards.length),'#/cards')+tile('t-q','✍️','문제 풀이',ap+' / '+D.quiz.length+' 풀이',pct(ap,D.quiz.length),'#/quizsetup')+tile('t-h','🔤','빈칸 암기',bp+' / '+D.blanks.length+' 정답',pct(bp,D.blanks.length),'#/blanks')+tile('t-w','📌','오답 노트',count(S.wrong)+'문제 복습',count(S.wrong)?25:100,'#/wrong')+'<button class="tile t-x" id="quick"><span class="ico">⚡</span><div><b>실전 20문제</b><span>전 범위 무작위 도전</span></div><span class="badge">START</span></button></div>'+
+'<div class="foot"><button class="reset" id="reset">학습 기록 초기화</button><div class="notes">자료: 한국사2 기말 정리 · 브라우저에 진도가 자동 저장됩니다.</div></div>';
+mount(html);document.getElementById('quick').onclick=function(){startQuiz(shuffle(D.quiz).slice(0,20),'실전 20문제');};document.getElementById('reset').onclick=function(){if(!resetArm){resetArm=true;this.textContent='한 번 더 누르면 초기화';this.classList.add('arm');setTimeout(function(){resetArm=false;var b=document.getElementById('reset');if(b){b.textContent='학습 기록 초기화';b.classList.remove('arm');}},2500);}else{S=fresh();save();resetArm=false;toast('학습 기록을 초기화했어요');home();}};}
+
+var TF={chapter:0,query:''};
+function timeline(){var list=D.events.filter(function(e){return (!TF.chapter||e.chapter==TF.chapter)&&(!TF.query||(e.date+' '+e.title+' '+e.detail).indexOf(TF.query)>-1);});var pills='<div class="chips"><button class="chip '+(!TF.chapter?'on':'')+'" data-c="0">전체</button>'+D.chapters.map(function(c){return '<button class="chip '+(TF.chapter==c.id?'on':'')+'" data-c="'+c.id+'">'+c.id+'. '+esc(c.title)+'</button>';}).join('')+'</div>';var html=top('핵심 연표','#/','✓ '+count(S.seen))+'<div class="wrap"><input class="search" id="tsearch" placeholder="연도·사건 검색" value="'+esc(TF.query)+'">'+pills+'<div class="progress-note">사건을 눌러 핵심 내용을 확인하세요.</div><div class="timeline">'+(list.length?list.map(function(e){return '<button class="event '+(S.seen[e.id]?'seen':'')+'" data-e="'+e.id+'"><span class="date">'+esc(e.date)+'</span><span class="et"><b>'+esc(e.title)+'</b><span class="arr">›</span></span><span class="detail"><div>'+esc(e.detail)+'</div></span></button>';}).join(''):'<div class="empty"><div class="e">🔎</div>검색 결과가 없어요.</div>')+'</div></div>';mount(html);app.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){TF.chapter=+b.dataset.c;timeline();};});var inp=document.getElementById('tsearch');inp.oninput=function(){TF.query=this.value.trim();clearTimeout(inp._t);inp._t=setTimeout(timeline,180);};app.querySelectorAll('[data-e]').forEach(function(b){b.onclick=function(){var id=+b.dataset.e;b.classList.toggle('open');S.seen[id]=1;b.classList.add('seen');save();app.querySelector('.tr').textContent='✓ '+count(S.seen);};});}
+
+function flow(){var html=top('전체 흐름','#/','6개 시대')+'<div class="wrap"><div class="card"><div class="kicker">전체 큰 흐름</div><div class="flowbox">'+['광복','분단 정부','6·25','4·19','유신','5·18','6월 항쟁','사회 변화'].map(function(x,i,a){return '<span class="flowstep">'+x+'</span>'+(i<a.length-1?'<span class="flowarrow">→</span>':'');}).join('')+'</div></div>'+D.chapters.map(function(c){return '<button class="row" data-go="#/chapter/'+c.id+'"><span class="num" style="background:'+c.color+'18;color:'+c.color+'">'+c.icon+'</span><span class="rt"><b>'+c.id+'. '+esc(c.title)+'</b><span>'+esc(c.period)+' · '+esc(c.summary.slice(0,43))+'…</span></span><span class="chev">›</span></button>';}).join('')+'<div class="card"><b>마지막 30초 암기</b><p class="muted">광복 뒤 냉전으로 분단되고, 6·25로 분단이 굳어졌다. 이승만 독재는 4·19가 무너뜨렸지만 5·16 뒤 유신 독재가 등장했다. 신군부의 5·18 진압을 거쳐 1987년 6월 민주 항쟁이 대통령 직선제를 이끌었다. 산업화는 성장과 함께 노동·도시·문화 통제 문제도 낳았다.</p></div></div>';mount(html);}
+function chapter(args){var c=ch(+args[0])||D.chapters[0];var html=top(c.title,'#/flow',c.period)+'<div class="wrap"><div class="chhero" style="background:linear-gradient(140deg,'+c.color+',#29241f)"><span class="ci">'+c.icon+'</span><h3>'+esc(c.title)+'</h3><p>'+esc(c.summary)+'</p></div><div class="sect">사건 흐름</div><div class="flowbox">'+c.flow.map(function(x,i){return '<span class="flowstep">'+esc(x)+'</span>'+(i<c.flow.length-1?'<span class="flowarrow">→</span>':'');}).join('')+'</div><div class="sect">시험 핵심</div><div class="card"><ul class="keylist">'+c.points.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div><div class="btns"><button class="btn ghost" id="ct">연표 보기</button><button class="btn" id="cq">이 시대 문제</button></div></div>';mount(html);document.getElementById('ct').onclick=function(){TF.chapter=c.id;TF.query='';go('#/timeline');};document.getElementById('cq').onclick=function(){startQuiz(shuffle(D.quiz.filter(function(q){return q.chapter==c.id;})),c.title);};}
+
+var CF={chapter:0};
+function cards(){var list=D.cards.filter(function(c){return !CF.chapter||c.chapter==CF.chapter;});var known=list.filter(function(c){return S.known[c.id];}).length;var html=top('개념 카드','#/','✓ '+known+'/'+list.length)+'<div class="wrap"><div class="scoreline"><div><b>'+known+'</b><span>외운 카드</span></div><div><b>'+(list.length-known)+'</b><span>남은 카드</span></div><div><b>'+pct(known,list.length)+'%</b><span>암기율</span></div></div><div class="chips"><button class="chip '+(!CF.chapter?'on':'')+'" data-c="0">전체</button>'+D.chapters.map(function(c){return '<button class="chip '+(CF.chapter==c.id?'on':'')+'" data-c="'+c.id+'">'+c.id+'단원</button>';}).join('')+'</div><div class="card intro"><b>카드를 넘기며 핵심 개념을 외워요</b><span>앞면을 누르면 뜻과 암기 단서가 보입니다.</span></div><button class="btn" id="startCard">'+(known==list.length&&list.length?'전체 다시 보기':'못 외운 카드부터 시작')+'</button><div class="sect">카드 목록</div>'+list.map(function(c){return '<div class="mini-card"><span class="era">'+c.chapter+'단원</span><b>'+esc(c.term)+'</b><span>'+esc(c.def)+'</span></div>';}).join('')+'</div>';mount(html);app.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){CF.chapter=+b.dataset.c;cards();};});document.getElementById('startCard').onclick=function(){var work=list.filter(function(c){return !S.known[c.id];});if(!work.length)work=list.slice();CARD={items:shuffle(work),i:0,flip:false,chapter:CF.chapter};renderCard();};}
+function renderCard(){if(!CARD||CARD.i>=CARD.items.length){toast('카드 학습을 마쳤어요','ok');return cards();}var c=CARD.items[CARD.i],p=pct(CARD.i,CARD.items.length);var html=top('개념 카드','#/cards',(CARD.i+1)+' / '+CARD.items.length)+'<div class="pbar"><i style="width:'+p+'%"></i></div><div class="wrap"><div class="flash" id="flash"><div class="fin"><div class="face front"><span class="era">'+c.chapter+'단원 · '+esc(ch(c.chapter).period)+'</span><div class="w">'+esc(c.term)+'</div><div class="hint">카드를 눌러 뜻 확인</div></div><div class="face fback"><div class="m">'+esc(c.term)+'</div><div class="bx"><i>핵심 설명</i>'+esc(c.def)+'</div><div class="bx"><i>암기 단서</i>'+esc(c.cue)+'</div></div></div></div><div class="btns"><button class="btn ghost" id="again">아직 헷갈려요</button><button class="btn green" id="know">외웠어요</button></div></div>';mount(html);var f=document.getElementById('flash');f.onclick=function(){f.classList.toggle('flip');};function next(ok){if(ok)S.known[c.id]=1;else delete S.known[c.id];save();CARD.i++;renderCard();}document.getElementById('again').onclick=function(){next(false);};document.getElementById('know').onclick=function(){next(true);};document.onkeydown=function(e){if(e.key===' '){e.preventDefault();f.click();}if(e.key==='ArrowLeft')next(false);if(e.key==='ArrowRight')next(true);};}
+
+function quizsetup(){var wrong=count(S.wrong),html=top('문제 풀이','#/')+'<div class="wrap"><div class="card"><div class="kicker">문제 은행</div><h3 style="margin:3px 0">전 범위 '+D.quiz.length+'문제</h3><p class="muted" style="margin:0">정답을 고르면 바로 해설이 나타나고, 틀린 문제는 오답 노트에 자동 저장됩니다.</p></div><div class="sect">범위 선택</div>'+D.chapters.map(function(c){var n=D.quiz.filter(function(q){return q.chapter==c.id;}).length;return '<button class="row qchapter" data-c="'+c.id+'"><span class="num" style="background:'+c.color+'18;color:'+c.color+'">'+c.id+'</span><span class="rt"><b>'+esc(c.title)+'</b><span>'+n+'문제</span></span><span class="chev">›</span></button>';}).join('')+'<div class="sect">실전 모드</div><div class="btns"><button class="btn ghost" id="q10">무작위 10문제</button><button class="btn" id="q20">무작위 20문제</button></div><button class="btn '+(wrong?'red':'ghost')+'" id="qw" '+(wrong?'':'disabled')+'>오답 다시 풀기 · '+wrong+'문제</button></div>';mount(html);app.querySelectorAll('.qchapter').forEach(function(b){b.onclick=function(){var c=ch(+b.dataset.c);startQuiz(shuffle(D.quiz.filter(function(x){return x.chapter==c.id;})),c.title);};});document.getElementById('q10').onclick=function(){startQuiz(shuffle(D.quiz).slice(0,10),'무작위 10문제');};document.getElementById('q20').onclick=function(){startQuiz(shuffle(D.quiz).slice(0,20),'무작위 20문제');};var w=document.getElementById('qw');if(wrong)w.onclick=function(){startQuiz(shuffle(D.quiz.filter(function(q){return S.wrong[q.id];})),'오답 다시 풀기');};}
+function startQuiz(items,title){if(!items.length)return toast('문제가 없어요');SESSION={items:items,i:0,ok:0,title:title,done:false};go('#/quiz');if((location.hash||'').indexOf('#/quiz')===0)quiz([]);}
+function quiz(){if(!SESSION)return go('#/quizsetup');if(SESSION.i>=SESSION.items.length)return quizEnd();var q=SESSION.items[SESSION.i],c=ch(q.chapter),p=pct(SESSION.i,SESSION.items.length);var html=top(SESSION.title,'#/quizsetup','✓ '+SESSION.ok)+'<div class="pbar"><i style="width:'+p+'%"></i></div><div class="wrap"><div class="card qcard"><div class="qm"><span class="qno">'+(SESSION.i+1)+'</span><span class="qty">/ '+SESSION.items.length+'</span><span class="era">'+q.chapter+'단원 · '+esc(c.title)+'</span></div><div class="qs">'+esc(q.q)+'</div><div class="opts">'+q.opts.map(function(o,i){return '<button class="opt" data-o="'+i+'"><span class="on">'+(i+1)+'</span><span>'+esc(o)+'</span></button>';}).join('')+'</div><div id="feedback"></div></div></div>';mount(html);var locked=false;app.querySelectorAll('[data-o]').forEach(function(b){b.onclick=function(){if(locked)return;locked=true;var sel=+b.dataset.o,ok=sel===q.ans;S.answered[q.id]=1;if(ok){S.correct[q.id]=1;delete S.wrong[q.id];SESSION.ok++;}else{delete S.correct[q.id];S.wrong[q.id]=1;}save();app.querySelectorAll('[data-o]').forEach(function(x){x.classList.add('lock');var i=+x.dataset.o;if(i===q.ans)x.classList.add('ok');else if(i===sel)x.classList.add('no');else x.classList.add('dim');});document.getElementById('feedback').innerHTML='<div class="exp '+(ok?'ok':'no')+'"><div class="eh">'+(ok?'✓ 정답이에요':'✕ 다시 확인해요')+'</div><div>'+esc(q.exp)+'</div><button class="btn '+(ok?'green':'red')+'" id="next" style="margin-top:12px">'+(SESSION.i===SESSION.items.length-1?'결과 보기':'다음 문제')+'</button></div>';document.getElementById('next').onclick=function(){SESSION.i++;quiz([]);};};});document.onkeydown=function(e){if(/^[1-4]$/.test(e.key)){var b=app.querySelectorAll('[data-o]')[+e.key-1];if(b)b.click();}if(e.key==='Enter'){var n=document.getElementById('next');if(n)n.click();}};}
+function quizEnd(){var total=SESSION.items.length,p=pct(SESSION.ok,total),wrongIds=SESSION.items.filter(function(q){return S.wrong[q.id];});var html=top('학습 결과','#/quizsetup')+'<div class="wrap"><div class="res"><div class="big"><svg width="170" height="170"><circle cx="85" cy="85" r="72" fill="none" stroke="#e6e1da" stroke-width="12"/><circle cx="85" cy="85" r="72" fill="none" stroke="'+(p>=80?'#17935a':'#d99a24')+'" stroke-width="12" stroke-linecap="round" stroke-dasharray="452" stroke-dashoffset="'+(452*(1-p/100))+'"/></svg><div class="pc"><b>'+p+'%</b><span>'+SESSION.ok+' / '+total+' 정답</span></div></div><h3>'+(p>=90?'완벽해요!':p>=70?'흐름이 잡혔어요':'오답을 다시 확인해요')+'</h3><p>'+esc(SESSION.title)+'</p></div><div class="btns"><button class="btn ghost" id="retry">다시 풀기</button><button class="btn" data-go="#/wrong">오답 노트 '+wrongIds.length+'</button></div><button class="btn green" data-go="#/">홈으로</button></div>';mount(html);document.getElementById('retry').onclick=function(){startQuiz(shuffle(SESSION.items),SESSION.title);};}
+
+function wrong(){var list=D.quiz.filter(function(q){return S.wrong[q.id];});var html=top('오답 노트','#/',''+list.length+'문제')+'<div class="wrap">'+(list.length?'<div class="card"><b>틀린 문제를 다시 보면 오래 기억돼요</b><p class="muted" style="margin:4px 0 0">다시 풀어 맞히면 오답 노트에서 자동으로 사라집니다.</p></div><button class="btn red" id="retryWrong">오답 '+list.length+'문제 다시 풀기</button><div class="sect">저장된 오답</div>'+list.map(function(q){return '<div class="mini-card"><span class="era">'+q.chapter+'단원</span><b>'+esc(q.q)+'</b><span>정답: '+esc(q.opts[q.ans])+'</span></div>';}).join(''):'<div class="empty"><div class="e">🎉</div><b>저장된 오답이 없어요</b><p>문제를 풀면 틀린 문항이 자동으로 모입니다.</p><button class="btn" data-go="#/quizsetup">문제 풀러 가기</button></div>')+'</div>';mount(html);var b=document.getElementById('retryWrong');if(b)b.onclick=function(){startQuiz(shuffle(list),'오답 다시 풀기');};}
+
+var BF={chapter:0};
+function blanks(){var list=D.blanks.filter(function(b){return !BF.chapter||b.chapter==BF.chapter;}),ok=list.filter(function(b){return S.blankOK[b.id];}).length;var html=top('빈칸 암기','#/','✓ '+ok+'/'+list.length)+'<div class="wrap"><div class="scoreline"><div><b>'+ok+'</b><span>맞힌 빈칸</span></div><div><b>'+(list.length-ok)+'</b><span>남은 빈칸</span></div><div><b>'+pct(ok,list.length)+'%</b><span>정답률</span></div></div><div class="chips"><button class="chip '+(!BF.chapter?'on':'')+'" data-c="0">전체</button>'+D.chapters.map(function(c){return '<button class="chip '+(BF.chapter==c.id?'on':'')+'" data-c="'+c.id+'">'+c.id+'단원</button>';}).join('')+'</div><div class="card intro"><b>초성 없이 직접 떠올리기</b><span>띄어쓰기와 가운뎃점은 달라도 정답으로 처리합니다.</span></div><button class="btn" id="startBlank">'+(ok===list.length?'전체 다시 풀기':'남은 빈칸부터 시작')+'</button><div class="sect">학습 현황</div>'+list.map(function(b){return '<div class="mini-card"><span class="era">'+b.chapter+'단원</span><b>'+(S.blankOK[b.id]?'✓ ':'')+esc(b.q.replace('___','________'))+'</b></div>';}).join('')+'</div>';mount(html);app.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){BF.chapter=+b.dataset.c;blanks();};});document.getElementById('startBlank').onclick=function(){var work=list.filter(function(b){return !S.blankOK[b.id];});if(!work.length)work=list.slice();BLANK={items:shuffle(work),i:0,ok:0};go('#/blank');if((location.hash||'').indexOf('#/blank')===0)blank([]);};}
+function norm(s){return String(s).toLowerCase().replace(/[\s·ㆍ.,()\-]/g,'').replace(/유신헌법/g,'10월유신');}
+function blank(){if(!BLANK)return go('#/blanks');if(BLANK.i>=BLANK.items.length)return blankEnd();var b=BLANK.items[BLANK.i],q=esc(b.q).replace('___','<mark>?</mark>'),p=pct(BLANK.i,BLANK.items.length);var html=top('빈칸 암기','#/blanks',(BLANK.i+1)+' / '+BLANK.items.length)+'<div class="pbar"><i style="width:'+p+'%"></i></div><div class="wrap"><div class="card"><span class="era">'+b.chapter+'단원 · '+esc(ch(b.chapter).title)+'</span><div class="blankq" style="margin-top:12px">'+q+'</div><input class="answer" id="answer" autocomplete="off" placeholder="정답 입력"><div class="hint2">힌트: '+esc(b.hint)+'</div><button class="btn" id="check" style="margin-top:12px">정답 확인</button><div id="feedback"></div></div></div>';mount(html);var inp=document.getElementById('answer'),checked=false;setTimeout(function(){inp.focus();},80);document.getElementById('check').onclick=function(){if(checked){BLANK.i++;return blank([]);}if(!inp.value.trim())return toast('정답을 입력해 주세요');checked=true;var ok=norm(inp.value)===norm(b.answer);inp.classList.add(ok?'ok':'no');inp.disabled=true;if(ok){S.blankOK[b.id]=1;BLANK.ok++;}save();document.getElementById('feedback').innerHTML='<div class="exp '+(ok?'ok':'no')+'"><div class="eh">'+(ok?'✓ 정답이에요':'✕ 정답을 확인하세요')+'</div><b>'+esc(b.answer)+'</b></div>';this.textContent=BLANK.i===BLANK.items.length-1?'결과 보기':'다음 문제';};inp.onkeydown=function(e){if(e.key==='Enter')document.getElementById('check').click();};}
+function blankEnd(){var p=pct(BLANK.ok,BLANK.items.length),html=top('빈칸 결과','#/blanks')+'<div class="wrap"><div class="res"><div class="big"><svg width="170" height="170"><circle cx="85" cy="85" r="72" fill="none" stroke="#e6e1da" stroke-width="12"/><circle cx="85" cy="85" r="72" fill="none" stroke="#17935a" stroke-width="12" stroke-linecap="round" stroke-dasharray="452" stroke-dashoffset="'+(452*(1-p/100))+'"/></svg><div class="pc"><b>'+p+'%</b><span>'+BLANK.ok+' / '+BLANK.items.length+' 정답</span></div></div><h3>빈칸 학습 완료</h3></div><div class="btns"><button class="btn ghost" data-go="#/blanks">목록으로</button><button class="btn" data-go="#/">홈으로</button></div></div>';mount(html);}
+
+function search(){go('#/timeline');}
+route();
+})();
+</script>
+</body>
+</html>
