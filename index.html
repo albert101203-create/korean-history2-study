@@ -345,8 +345,9 @@ var D=JSON.parse(document.getElementById('data').textContent),app=document.getEl
   function options(correct,pool,seed){
     pool=unique(pool).filter(function(v){return v!==correct;});
     if(pool.length<3)return null;
-    var picked=[],step=(seed%7)+3,pos=(seed*5+1)%pool.length;
-    while(picked.length<3){var v=pool[pos%pool.length];if(picked.indexOf(v)<0)picked.push(v);pos+=step;}
+    var picked=[],step=(seed%7)+3,pos=(seed*5+1)%pool.length,guard=0;
+    while(picked.length<3&&guard<pool.length*3){var v=pool[pos%pool.length];if(picked.indexOf(v)<0)picked.push(v);pos+=step;guard++;}
+    if(picked.length<3){pool.forEach(function(v){if(picked.length<3&&picked.indexOf(v)<0)picked.push(v);});}
     var answer=seed%4,out=picked.slice();out.splice(answer,0,correct);
     return {opts:out,ans:answer};
   }
